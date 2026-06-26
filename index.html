@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executor Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span>Executor</span>
+        <small>Roblox whitelist portal</small>
+      </div>
+      <nav>
+        <a href="#whitelist">Whitelist</a>
+        <a href="#executor">Executor</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Web-based Roblox Executor Access</h1>
+          <p>Whitelist your Roblox username, then execute scripts from the web when your allowed account joins the game.</p>
+        </div>
+      </section>
+
+      <section id="whitelist" class="panel">
+        <div class="panel-header">
+          <h2>Whitelist Access</h2>
+          <p>Enter your Roblox username and verify access. If you're allowed, you'll unlock the executor below.</p>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Roblox username
+            <input id="usernameInput" type="text" placeholder="example_user" autocomplete="off" />
+          </label>
+          <button id="checkButton" class="btn-primary">Check whitelist</button>
+        </div>
+
+        <div id="statusMessage" class="status-box">Enter a username and click check.</div>
+      </section>
+
+      <section id="executor" class="panel hidden">
+        <div class="panel-header">
+          <h2>Web Executor</h2>
+          <p>Only available for whitelisted Roblox usernames. Send your script to the game for execution.</p>
+        </div>
+
+        <label>
+          Confirm username
+          <input id="executorUsername" type="text" readonly />
+        </label>
+
+        <label>
+          Script payload
+          <textarea id="scriptInput" placeholder="local player = game.Players.LocalPlayer\nprint(player.Name)"></textarea>
+        </label>
+
+        <div class="form-grid">
+          <button id="executeButton" class="btn-primary">Queue script</button>
+          <button id="clearButton" class="btn-secondary">Clear</button>
+        </div>
+
+        <div id="executorMessage" class="status-box"></div>
+      </section>
+
+      <section id="about" class="panel">
+        <div class="panel-header">
+          <h2>How it works</h2>
+          <ul>
+            <li>Whitelist usernames using the public Roblox username resolver.</li>
+            <li>The backend stores allowed Roblox IDs in the whitelist.</li>
+            <li>The game checks the API when players join and enables the executor GUI if allowed.</li>
+            <li>Scripts queued from this page are sent to the server queue for the Roblox game to consume.</li>
+          </ul>
+        </div>
+        <div class="notice">
+          <strong>Important:</strong> The website is a static portal. Your backend API must remain available at the configured API host.
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
